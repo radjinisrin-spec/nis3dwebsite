@@ -20,20 +20,8 @@ Tu n'as rien d'autre à installer côté skills.
 
 - **Claude Code** installé et connecté (https://claude.com/claude-code), dans un terminal ou dans VS Code.
 - **Git** et **Python 3.11 ou plus récent**.
-- Un **compte GitHub** avec accès à ce dépôt (il est privé : la personne qui te l'a partagé t'a invité, accepte
-  l'invitation reçue par e-mail).
 
-### 2. Connecter GitHub sur ta machine (une seule fois)
-
-Le dépôt est privé, donc Claude Code doit pouvoir s'y connecter avec ton compte. Dans un terminal :
-
-```bash
-winget install --id GitHub.cli -e      # Windows   (macOS : brew install gh)
-gh auth login                          # GitHub.com → HTTPS → Login with a web browser
-gh auth setup-git
-```
-
-### 3. Installer le plugin
+### 2. Installer le plugin
 
 Dans Claude Code, tape ces deux commandes :
 
@@ -45,7 +33,15 @@ Dans Claude Code, tape ces deux commandes :
 Choisis la portée « user » (pour tous tes projets) quand Claude Code te le demande, puis tape `/reload-plugins`
 ou redémarre Claude Code.
 
-### 4. Les outils de test (une seule fois)
+Autre méthode, en dehors de Claude Code (dans un terminal, Node.js requis) :
+
+```bash
+npx skills add https://github.com/radjinisrin-spec/nis3dwebsite
+```
+
+Sélectionne **tous** les skills de la liste : `nis3dwebsite` a besoin des autres pour fonctionner.
+
+### 3. Les outils de test (une seule fois)
 
 ```bash
 python -m pip install playwright pillow imageio-ffmpeg
@@ -73,5 +69,5 @@ clés. Pour aller vite : « fais une V1 directement ».
 
 ## Licences
 
-Le skill `nis3dwebsite` est partagé à titre privé. Les skills tiers inclus restent sous leurs propres licences
+Le skill `nis3dwebsite` est libre d'usage pour créer des sites ; il n'a pas encore de licence open source. Les skills tiers inclus restent sous leurs propres licences
 (MIT / Apache 2.0) : voir [THIRD_PARTY.md](THIRD_PARTY.md).
