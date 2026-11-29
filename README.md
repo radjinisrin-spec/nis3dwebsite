@@ -38,7 +38,7 @@ gh auth setup-git
 Dans Claude Code, tape ces deux commandes :
 
 ```
-/plugin marketplace add <propriétaire>/<dépôt>
+/plugin marketplace add radjinisrin-spec/nis3dwebsite
 /plugin install nis3dwebsite@nis-studio
 ```
 
