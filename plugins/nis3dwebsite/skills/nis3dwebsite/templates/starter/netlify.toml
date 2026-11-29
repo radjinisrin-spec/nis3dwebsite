@@ -1,0 +1,15 @@
+# The site lives in site/ (no build step: ES modules + import map)
+[build]
+  publish = "site"   # project layout: <project>/site holds this starter
+  command = ""
+
+# Long cache for images, revalidation for code and data
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

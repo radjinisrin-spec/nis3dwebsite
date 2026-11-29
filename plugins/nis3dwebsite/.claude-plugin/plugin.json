@@ -1,0 +1,7 @@
+{
+  "name": "nis3dwebsite",
+  "version": "1.0.0",
+  "description": "Build immersive 3D scroll-driven websites step by step with the NIS method (Three.js + GSAP + Lenis), with the specialist Three.js, GSAP, design and web-quality skills it relies on.",
+  "author": { "name": "NIS" },
+  "keywords": ["three.js", "webgl", "gsap", "lenis", "3d website", "scrollytelling", "immersive"]
+}

@@ -1,0 +1,4 @@
+source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+path: .claude/skills/ui-ux-pro-max
+commit: 01706130e32f2af1d12923cce8d64a85fd76a3cd
+installed: 2026-11-26 (skill only, no CLI installer, no hooks)

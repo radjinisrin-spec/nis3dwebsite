@@ -1,0 +1,12 @@
+{
+  "name": "nis-studio",
+  "description": "NIS method for immersive 3D scroll-driven websites",
+  "owner": { "name": "NIS" },
+  "plugins": [
+    {
+      "name": "nis3dwebsite",
+      "source": "./plugins/nis3dwebsite",
+      "description": "Build immersive 3D websites step by step: brief, inspirations, direction, story, Three.js + GSAP + Lenis build, visual QA, delivery. Includes the 26 specialist skills it relies on."
+    }
+  ]
+}

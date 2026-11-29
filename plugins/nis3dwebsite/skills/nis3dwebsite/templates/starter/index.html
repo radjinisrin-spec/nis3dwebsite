@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr" class="booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titre du site</title>
+<meta name="description" content="Description du site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.mjs"
+} }
+</script>
+<!-- boot: fetch every module in parallel. MUST stay AFTER the import map (bare specifiers like "three" fail otherwise).
+     Add a line for every module the site imports (components/*.js, addons). -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/gsap-core.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/CSSPlugin.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/Observer.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.15.1/SplitText.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.mjs" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="world.js">
+<link rel="modulepreload" href="chapters.js">
+<link rel="modulepreload" href="i18n.js">
+<link rel="modulepreload" href="components/procedural.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+</head>
+<body data-theme="day">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="poster" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<p class="boot-note" role="status"><span data-i18n="boot.note">Préparation de l’expérience 3D</span></p>
+
+<header class="top">
+  <a class="mark" href="#intro" data-i18n-aria="nav.home" aria-label="Accueil">mark</a>
+  <nav data-i18n-aria="nav.main" aria-label="principale">
+    <a href="#approach" data-i18n="nav.a">projets.</a><a href="#intro" aria-current="page" data-i18n="nav.b">à propos.</a><a href="#end" data-i18n="nav.c">contact.</a>
+    <span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" lang="fr">FR</button> / <button type="button" data-lang="en" lang="en">EN</button></span>
+  </nav>
+</header>
+
+<aside class="hud">
+  <div class="hud-clock" aria-hidden="true"><time id="clock">15:00</time><span id="clock-note"></span></div>
+  <button type="button" class="hud-chapter" id="hud-btn" aria-expanded="false" aria-controls="chap-menu" data-i18n-aria="hud.menu" aria-label="Aller à un chapitre"><span id="hud-index">01</span><span id="hud-label" data-i18n="ch.intro">Introduction</span><span class="hud-caret" aria-hidden="true"></span></button>
+  <ol class="chap-menu" id="chap-menu" hidden></ol>
+  <div class="hud-rail" aria-hidden="true"><i id="hud-bar"></i></div>
+</aside>
+
+<main>
+  <!-- one section per chapter (or shared section for sub-beats); --h = scroll length of the section -->
+  <section class="ch" data-ch="intro" id="intro" style="--h:110vh">
+    <div class="card">
+      <p class="kicker" data-i18n="intro.kicker">studio, ville</p>
+      <h1 class="split" data-i18n="intro.title">Un titre fort qui porte l’idée.</h1>
+      <p class="lede" data-i18n="intro.lede">Une phrase d’introduction issue du contenu réel du client.</p>
+      <p class="cue" data-i18n="intro.cue">Faites défiler pour entrer.</p>
+    </div>
+    <img class="static-media" src="assets/poster-desktop.jpg" alt="" loading="lazy">
+  </section>
+
+  <section class="ch" data-ch="approach" id="approach" style="--h:130vh">
+    <div class="card">
+      <h2 class="split" data-i18n="approach.title">L’approche.</h2>
+      <p data-i18n="approach.p">Le contenu du deuxième temps du récit.</p>
+    </div>
+  </section>
+
+  <!-- shared section: the story object travels between beats, the text swaps per beat -->
+  <section class="ch" data-ch="details" id="details" style="--h:260vh">
+    <div class="card principles">
+      <p class="word" data-i18n="details.word">trois détails, un seul objet.</p>
+      <ol class="pr-steps" aria-hidden="true"><li class="on">01</li><li>02</li><li>03</li></ol>
+      <div class="pr-stack">
+        <article class="pr on"><p class="pr-story" data-i18n="details.s0">Premier temps du récit.</p><h2 data-i18n="details.t0">Matière.</h2><p data-i18n="details.p0">Texte du premier détail.</p></article>
+        <article class="pr"><p class="pr-story" data-i18n="details.s1">Deuxième temps.</p><h2 data-i18n="details.t1">Lumière.</h2><p data-i18n="details.p1">Texte du deuxième détail.</p></article>
+        <article class="pr"><p class="pr-story" data-i18n="details.s2">Troisième temps.</p><h2 data-i18n="details.t2">Plan.</h2><p data-i18n="details.p2">Texte du troisième détail.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="night" id="night" style="--h:130vh">
+    <div class="card">
+      <h2 class="split" data-i18n="night.title">La nuit tombe.</h2>
+      <p data-i18n="night.p">Le lieu s’allume.</p>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="end" id="end" style="--h:110vh">
+    <div class="card">
+      <h2 class="split" data-i18n="end.title">Contact.</h2>
+      <p data-i18n="end.p">Phrase de conclusion et appel à l’action.</p>
+      <p><a class="cta" href="#" data-i18n="end.cta">Écrire au studio</a></p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

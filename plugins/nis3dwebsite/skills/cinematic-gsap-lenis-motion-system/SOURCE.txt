@@ -1,0 +1,3 @@
+source: https://github.com/MengTo/Skills
+commit: a5b1d3d28bd72b206a28e4a76b653792fc7b4859
+installed: 2026-11-25

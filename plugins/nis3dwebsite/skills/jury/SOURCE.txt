@@ -1,0 +1,3 @@
+source: https://github.com/juliobsz/skills
+commit: add880bd6ec9f5592a1482846fc0dd282c9161bc
+installed: 2026-11-25

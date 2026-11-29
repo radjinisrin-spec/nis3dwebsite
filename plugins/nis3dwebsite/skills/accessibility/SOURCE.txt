@@ -1,0 +1,3 @@
+source: https://github.com/addyosmani/web-quality-skills
+commit: afa8da942115f2961fdbfa80807ea0b232ff6c00
+installed: 2026-11-25
